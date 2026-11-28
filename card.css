@@ -1,0 +1,205 @@
+/* ==========================================================
+   card.css (V3): Linktree-style page for priyaharry.com/card
+   Tweak the colors/fonts in :root to match the main site.
+   ========================================================== */
+
+:root {
+  /* Page (light sky-to-cream gradient set on body) */
+  --text: #0f2447;          /* dark navy for text on the light page */
+  --text-muted: #2b4570;    /* softer navy for bio and footer */
+
+  /* Buttons */
+  --surface: #0f2447;       /* dark blue button background */
+  --surface-hover: #17346a; /* slightly lighter on hover */
+  --border: #2a4b8a;
+  --button-text: #9fd3ff;   /* sky blue text inside buttons */
+  --button-text-soft: #bfe3ff;
+
+  --bg: #0f2447;            /* avatar ring fill */
+
+  /* One formal serif family used everywhere */
+  --font-display: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
+  --font-body: var(--font-display);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-image: linear-gradient(to right, #8bb6d9, #eae8c2);
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Profile ---------- */
+
+.profile {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  padding: 3px;
+  background: var(--bg);
+  margin-bottom: 1rem;
+}
+
+.profile h1 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+}
+
+.bio {
+  margin: 0 auto;
+  max-width: 34ch;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ---------- Links ---------- */
+
+.links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 4rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  color: var(--button-text);
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.link:hover {
+  background: var(--surface-hover);
+  border-color: var(--button-text);
+  transform: translateY(-2px);
+}
+
+.link:active {
+  transform: translateY(0);
+}
+
+.link:focus-visible,
+.footer a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.link-note {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--button-text-soft);
+}
+
+/* Logo + title on one row */
+.link-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* White badge keeps every logo visible on the dark blue button */
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Main call-to-action: same dark blue, marked with a marigold border */
+.link--featured {
+  border-color: var(--accent);
+}
+
+.link--featured:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--text-muted);
+}
+
+.footer a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* ---------- Small screens & preferences ---------- */
+
+@media (max-width: 380px) {
+  .card { padding-top: 2rem; }
+  .profile h1 { font-size: 1.75rem; }
+  .link-title { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+  .link:hover { transform: none; }
+}
