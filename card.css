@@ -15,6 +15,7 @@
   --button-text: #9fd3ff;   /* sky blue text inside buttons */
   --button-text-soft: #bfe3ff;
 
+  --accent: #f2a541;        /* marigold */
   --bg: #0f2447;            /* avatar ring fill */
 
   /* One formal serif family used everywhere */
@@ -157,9 +158,11 @@ body {
   border-radius: 50%;
 }
 
+.icon img,
 .icon svg {
   width: 1.5rem;
   height: 1.5rem;
+  object-fit: contain;
 }
 
 /* Main call-to-action: same dark blue, marked with a marigold border */
