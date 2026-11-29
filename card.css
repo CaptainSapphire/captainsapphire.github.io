@@ -147,24 +147,6 @@ body {
   gap: 0.75rem;
 }
 
-/* White badge keeps every logo visible on the dark blue button */
-.icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  background: #fff;
-  border-radius: 50%;
-}
-
-.icon img,
-.icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-}
-
 /* Main call-to-action: same dark blue, marked with a marigold border */
 .link--featured {
   border-color: var(--accent);
